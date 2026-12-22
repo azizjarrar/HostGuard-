@@ -1,0 +1,244 @@
+/* AI Telemetry (OpenTelemetry) Page — strictly uses tokens from ../shared/theme.css */
+
+.otel-table th,
+.otel-table td {
+  padding: 0.56rem 0.52rem;
+  font-size: var(--fs-caption);
+  vertical-align: middle;
+}
+
+.otel-table .otel-model-cell {
+  max-width: 210px;
+}
+
+.otel-table .otel-model-cell .cell-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+
+.trace-id-btn {
+  background: var(--bg-code-inline);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.trace-id-btn:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-subtle-hover);
+}
+
+.trace-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.trace-meta-card {
+  background: var(--bg-panel-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.trace-meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.trace-meta-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  word-break: break-all;
+}
+
+.waterfall {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.wf-row {
+  background: var(--bg-panel-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.wf-row.wf-error {
+  border-color: var(--crimson-border);
+  background: var(--crimson-subtle);
+}
+
+.wf-top {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.wf-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wf-name-wrap.depth-1 {
+  padding-left: 16px;
+}
+
+.wf-name-wrap.depth-2 {
+  padding-left: 32px;
+}
+
+.wf-name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wf-kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-3xs);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+
+.wf-track {
+  position: relative;
+  height: 14px;
+  background: var(--bg-track);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.wf-bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  min-width: 4px;
+  border-radius: var(--radius-xs);
+  background: var(--emerald);
+}
+
+.wf-bar.kind-CLIENT {
+  background: var(--amber);
+}
+
+.wf-bar.kind-PRODUCER {
+  background: var(--text-muted);
+}
+
+.wf-bar.is-error {
+  background: var(--crimson);
+}
+
+.wf-duration {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.wf-details {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 6px;
+}
+
+.wf-attrs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wf-attr-pill {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-code);
+  background: var(--bg-code-inline);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  padding: 2px 7px;
+  max-width: 100%;
+  word-break: break-all;
+}
+
+.wf-events {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wf-event {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--text-muted);
+}
+
+.wf-event strong {
+  color: var(--text-strong);
+}
+
+.wf-error-msg {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--crimson-text);
+  word-break: break-word;
+}
+
+.otel-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.otel-note code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-strong);
+}
+
+@media (max-width: 720px) {
+  .wf-top {
+    grid-template-columns: 1fr auto;
+  }
+  .wf-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}

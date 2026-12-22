@@ -1,0 +1,16 @@
+{
+  "name": "HostGuard — Server Security Agent",
+  "short_name": "HostGuard",
+  "description": "Zero-bloat, open-source Python security agent for Linux and Windows with local CVE matching, firewall auditing, AI triage, and OpenTelemetry tracing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080a0d",
+  "theme_color": "#080a0d",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

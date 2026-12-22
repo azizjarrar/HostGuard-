@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local runtime data, private architecture notes & secrets
+.env
+ARCHITECTURE_INTERNAL.md
+data/
+logs/
+
+# Standalone landing page (separate git repo for Vercel)
+front-end-vercel/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

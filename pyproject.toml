@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hostguard"
+version = "0.1.0"
+description = "Cross-platform (Linux & Windows) AI-assisted server log security agent with CISA KEV threat intelligence, deterministic detection, and smart email alerting."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Aziz Jarrar" }
+]
+# Zero runtime dependencies: HostGuard runs 100% on the Python 3.11+ standard library
+# (including REST calls to OpenAI/Azure/Anthropic/Gemini/Ollama via urllib.request).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+hostguard = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["log_watchers*", "intel*", "backend*", "software*", "open_ports*", "firewall*", "network_map*", "peer_probe*", "system_resources*", "services*", "scheduled_tasks*", "user_sessions*", "suspicious_processes*", "match_cve_with_software*", "match_cve_with_services*", "gathering_information*", "gathering_information_watcher*", "gathering_information_watcher_connector_to_ai*", "ai_telemetry*", "rag_lab*", "ai_tools*", "ai_chat*", "settings*", "ai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

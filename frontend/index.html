@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HostGuard — Open-Source Server Security Agent for Linux &amp; Windows</title>
+  <meta name="description" content="Zero-bloat, open-source Python security agent for Linux &amp; Windows. Monitor live logs, open ports, firewall rules, network topology, CISA KEV/EPSS/NVD CVEs, and AI security triage with OpenTelemetry tracing — no SIEM tax." />
+  <meta name="keywords" content="server security agent, open source SIEM alternative, Linux security monitoring, Windows security monitoring, CVE scanner, CISA KEV, EPSS, firewall auditor, open ports monitor, AI security triage, OpenTelemetry AI tracing, Python security tool, HostGuard" />
+  <meta name="author" content="Aziz Jarrar" />
+  <meta name="application-name" content="HostGuard" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#080a0d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+
+  <link rel="canonical" href="https://www.gethostguard.com/" />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HostGuard" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://www.gethostguard.com/" />
+  <meta property="og:title" content="HostGuard — Open-Source Server Security Agent for Linux &amp; Windows" />
+  <meta property="og:description" content="Real-time log filtering, live open ports &amp; firewall auditing, local CISA KEV/EPSS/NVD CVE matching, semantic-diff AI triage, RAG evaluation lab, and OpenTelemetry tracing in pure Python." />
+  <meta property="og:image" content="https://www.gethostguard.com/og-preview.png" />
+  <meta property="og:image:alt" content="HostGuard security agent dashboard and live log filtering overview" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HostGuard — Open-Source Server Security Agent" />
+  <meta name="twitter:description" content="Zero-bloat Linux &amp; Windows security monitoring with local CISA KEV/NVD CVE matching, firewall auditing, AI triage, and OpenTelemetry tracing." />
+  <meta name="twitter:image" content="https://www.gethostguard.com/og-preview.png" />
+
+  <!-- Google Search Console: uncomment and insert your verification token when deploying -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" /> -->
+
+  <!-- Structured Data (Schema.org JSON-LD) for rich Google indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "HostGuard",
+        "url": "https://www.gethostguard.com/",
+        "description": "Open-source cross-platform server security agent for Linux and Windows built with Python 3.11+ standard library."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "HostGuard",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Linux, Windows",
+        "softwareVersion": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "url": "https://www.gethostguard.com/",
+        "downloadUrl": "https://github.com/azizjarrar/HostGuard",
+        "codeRepository": "https://github.com/azizjarrar/HostGuard",
+        "description": "Zero-bloat Python 3.11+ server security agent featuring real-time suspicious log filtering, open port and firewall auditing, network topology mapping, local SQLite CVE threat intelligence (CISA KEV, FIRST EPSS, NIST NVD), semantic-diff AI triage, OpenTelemetry-compatible tracing, RAG evaluation lab, and multi-conversation read-only AI infrastructure chat.",
+        "author": {
+          "@type": "Person",
+          "name": "Aziz Jarrar"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Incremental real-time log monitoring with fail-safe filtering",
+          "Cross-platform open ports, running software, services, and process auditing",
+          "Windows Firewall (HNetCfg.FwPolicy2) and Linux ufw/nftables/iptables auditing",
+          "Interactive LAN network topology and port reachability map",
+          "Local SQLite CVE matching against CISA KEV, FIRST EPSS, and NIST NVD",
+          "Semantic-diff AI triage with OpenAI, Azure, Anthropic, Gemini, or Ollama",
+          "Zero-dependency OpenTelemetry-compatible AI tracing and span waterfalls",
+          "Built-in RAG Agent Lab with custom JSON dataset upload and automated judge",
+          "Multi-conversation AI infrastructure chat with read-only host tools"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does HostGuard require external databases or paid SIEM licenses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. HostGuard runs directly on Linux or Windows using Python 3.11+ standard library, clean JSON/JSONL snapshots, and a local SQLite database with no Filebeat, Vector, or external database server required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which operating systems does HostGuard support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HostGuard supports both Linux and Windows hosts, including cross-platform scanners for open ports, firewall rules, running software, services, scheduled tasks, suspicious processes, network peers, and account hygiene."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI providers work with HostGuard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HostGuard supports OpenAI, Azure OpenAI, Anthropic Claude, Google Gemini, local Ollama instances, and OpenAI-compatible endpoints via simple .env configuration."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="shared/theme.js"></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.8C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 12.2L11.2 14.4L15.6 9.8" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">HostGuard</span>
+        <span class="brand-tag">MIT</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#pipeline">Architecture</a>
+        <a href="#modules">Modules</a>
+        <a href="#diff-engine">Diff Engine</a>
+        <a href="#compare">Why HostGuard</a>
+        <a href="#quickstart">Install</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Light</button>
+        <a href="sign_in_page/" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="#demo" class="btn btn-primary btn-sm">Live Inspector</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span>Python 3.11+ Stdlib Core &middot; Linux &amp; Windows &middot; Zero External DBs</span>
+        </div>
+
+        <h1>
+          Security visibility for your servers,
+          <span class="headline-accent">without the SIEM tax.</span>
+        </h1>
+
+        <p class="hero-lead">
+          HostGuard runs directly on your Linux VM or Windows host with zero log shippers and zero heavyweight databases. It tails logs through a fail-safe &ge;90% benign filter, matches live services &amp; software against local CISA KEV, EPSS, and NVD feeds, and sends only verified semantic diffs to the AI model you already own.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#quickstart" class="btn btn-primary">
+            Deploy in 60 seconds
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button type="button" class="btn btn-outline" id="heroCopyBtn" data-copy="python run_all.py">
+            <span class="mono">$ python run_all.py</span>
+            <span class="copy-badge" id="heroCopyBadge">Copy</span>
+          </button>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-item">
+            <span class="proof-num mono">18</span>
+            <span class="proof-label">Monitored modules</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-num mono">0</span>
+            <span class="proof-label">Required pip deps</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-num mono">&ge;90%</span>
+            <span class="proof-label">Benign drop floor</span>
+          </div>
+          <div class="proof-item">
+            <span class="proof-num mono">100 MB</span>
+            <span class="proof-label">FIFO rolling cap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Inspector Console -->
+      <div class="hero-console" id="demo">
+        <div class="console-frame">
+          <div class="console-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="console-title mono">hostguard &mdash; live telemetry inspector</span>
+            <span class="console-status"><span class="dot-live"></span>LIVE SIM</span>
+          </div>
+          <div class="console-tabbar">
+            <div class="console-tabs" role="tablist">
+              <button class="console-tab active" data-tab="filter" role="tab" aria-selected="true">log_watchers</button>
+              <button class="console-tab" data-tab="cve" role="tab" aria-selected="false">cve_match</button>
+              <button class="console-tab" data-tab="diff" role="tab" aria-selected="false">semantic_diff</button>
+              <button class="console-tab" data-tab="ai" role="tab" aria-selected="false">ai_triage</button>
+              <button class="console-tab" data-tab="ports" role="tab" aria-selected="false">open_ports</button>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <!-- Tab 1: Live Log Filter Simulator -->
+            <div class="tab-panel active" id="panel-filter">
+              <div class="sim-controls">
+                <span class="sim-label mono">Inject test traffic into <span class="text-bright">log_watchers/filters</span>:</span>
+                <div class="sim-btn-row">
+                  <button type="button" class="chip-btn" data-inject="benign">GET /app.css 200</button>
+                  <button type="button" class="chip-btn chip-danger" data-inject="sqli">Encoded SQLi</button>
+                  <button type="button" class="chip-btn chip-danger" data-inject="lfi">%252e%252e%252fpasswd</button>
+                  <button type="button" class="chip-btn chip-warn" data-inject="ssh">SSH Failed root</button>
+                </div>
+              </div>
+              <div class="terminal-stream mono" id="logStream" aria-live="polite"></div>
+              <div class="console-footer mono">
+                <span>Dropped benign: <strong id="statDropped">142</strong> ($0)</span>
+                <span>Kept &rarr; data/logs.jsonl: <strong class="text-danger" id="statKept">3</strong></span>
+              </div>
+            </div>
+
+            <!-- Tab 2: CVE Matcher -->
+            <div class="tab-panel" id="panel-cve">
+              <div class="code-meta mono">match_cve_with_services &middot; data/cve_service_match.json</div>
+              <pre class="code-block mono"><code><span class="c-muted">// Deterministic Python matcher (0 AI calls, vendor-conflict guarded)</span>
+{
+  <span class="c-key">"total_services_checked"</span>: <span class="c-num">327</span>,
+  <span class="c-key">"total_cves_checked"</span>: <span class="c-num">1000</span>,
+  <span class="c-key">"matches"</span>: [
+    {
+      <span class="c-key">"service_name"</span>: <span class="c-str">"MongoDB"</span>,
+      <span class="c-key">"service_version"</span>: <span class="c-str">"8.0.3"</span>,
+      <span class="c-key">"cve_id"</span>: <span class="c-danger">"CVE-2025-14847"</span>,
+      <span class="c-key">"in_cisa_kev"</span>: <span class="c-bool">true</span>,
+      <span class="c-key">"epss_score"</span>: <span class="c-num">0.78501</span>,
+      <span class="c-key">"vendor_guard"</span>: <span class="c-ok">"Microsoft Sense vs Qlik Sense rejected"</span>
+    }
+  ]
+}</code></pre>
+              <div class="console-footer mono">
+                <span>Feeds: <strong>CISA KEV + FIRST EPSS + NIST NVD</strong></span>
+                <span class="text-ok">Patched versions excluded</span>
+              </div>
+            </div>
+
+            <!-- Tab 3: Semantic Diff -->
+            <div class="tab-panel" id="panel-diff">
+              <div class="code-meta mono">gathering_information_watcher &middot; SHA-256 + field-aware delta</div>
+              <pre class="code-block mono"><code><span class="c-muted"># Cycle #14 &mdash; CPU moved 2.0% &rarr; 4.8%, generated_at updated</span>
+<span class="c-ok">&check; Noise ignored &rarr; 0 tokens sent to AI</span>
+
+<span class="c-muted"># Cycle #15 &mdash; New wildcard listener + C: disk crossed 90%</span>
+{
+  <span class="c-key">"open_ports"</span>: {
+    <span class="c-key">"opened"</span>: [{ <span class="c-key">"proto"</span>: <span class="c-str">"tcp"</span>, <span class="c-key">"addr"</span>: <span class="c-str">"0.0.0.0"</span>, <span class="c-key">"port"</span>: <span class="c-danger">4444</span>, <span class="c-key">"proc"</span>: <span class="c-str">"nc"</span> }],
+    <span class="c-key">"closed"</span>: []
+  },
+  <span class="c-key">"system_resource_anomalies"</span>: {
+    <span class="c-key">"added"</span>: [<span class="c-warn">"high_disk:C:\\:99.45%"</span>]
+  }
+}</code></pre>
+              <div class="console-footer mono">
+                <span>Outbox: <strong>data/gathering_information_new.json</strong></span>
+                <span class="text-ok">Commits only on delivery</span>
+              </div>
+            </div>
+
+            <!-- Tab 4: Grounded AI Triage Output -->
+            <div class="tab-panel" id="panel-ai">
+              <div class="code-meta mono">connector_to_ai &middot; data/ai_security_report.json &middot; Grounded Output</div>
+              <div class="triage-preview">
+                <div class="triage-banner mono">
+                  <span class="risk-pill risk-high">OVERALL RISK: HIGH</span>
+                  <span class="c-ok">0 unverified CVEs stripped</span>
+                </div>
+                <div class="triage-item">
+                  <div class="triage-row">
+                    <span class="sev-dot sev-high"></span>
+                    <strong>KEV-listed CVE match on running MongoDB</strong>
+                    <span class="mono c-danger">CVE-2025-14847</span>
+                  </div>
+                  <p>Verify MongoDB 8.0.3 applicability and restrict network access while applying vendor patch.</p>
+                </div>
+                <div class="triage-item">
+                  <div class="triage-row">
+                    <span class="sev-dot sev-med"></span>
+                    <strong>Services listening on wildcard addresses</strong>
+                    <span class="mono c-warn">::3306 / 0.0.0.0:135</span>
+                  </div>
+                  <p>Restrict mysqld &amp; SMB listeners via host firewall or bind strictly to loopback.</p>
+                </div>
+                <div class="triage-item">
+                  <div class="triage-row">
+                    <span class="sev-dot sev-med"></span>
+                    <strong>Disk exhaustion threshold crossed</strong>
+                    <span class="mono c-warn">C:\ 99.45%</span>
+                  </div>
+                  <p>Free storage immediately to prevent log write failure and missed security updates.</p>
+                </div>
+              </div>
+              <div class="console-footer mono">
+                <span>SMTP Alert: <strong>SSL 465 / STARTTLS 587</strong></span>
+                <span class="text-ok">_new.json emptied &check;</span>
+              </div>
+            </div>
+
+            <!-- Tab 5: Open Ports -->
+            <div class="tab-panel" id="panel-ports">
+              <div class="code-meta mono">open_ports &middot; kernel socket timestamps (every 30m)</div>
+              <div class="ports-table mono">
+                <div class="port-row port-head">
+                  <span>PROTO</span><span>BIND</span><span>PROCESS</span><span>OPENED AT</span>
+                </div>
+                <div class="port-row">
+                  <span class="pill-tcp">TCP</span><span>0.0.0.0:22</span><span>sshd (pid 912)</span><span class="c-muted">fd_ctime</span>
+                </div>
+                <div class="port-row">
+                  <span class="pill-tcp">TCP</span><span>0.0.0.0:443</span><span>nginx (pid 1408)</span><span class="c-muted">fd_ctime</span>
+                </div>
+                <div class="port-row">
+                  <span class="pill-tcp">TCP</span><span>127.0.0.1:27017</span><span>mongod (pid 2210)</span><span class="c-muted">socket_creation</span>
+                </div>
+                <div class="port-row port-alert">
+                  <span class="pill-tcp">TCP</span><span>:::3306</span><span>mysqld (pid 3412)</span><span class="c-warn">external_bind</span>
+                </div>
+              </div>
+              <div class="console-footer mono">
+                <span>Snapshot: <strong>data/open_ports.json</strong></span>
+                <span>Closed ports auto-removed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip / Core Principles -->
+    <section class="strip">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <span class="strip-k mono">01</span>
+          <div>
+            <strong>Allowlist-first filtering</strong>
+            <p>Never drops a log line unless &ge;90% benign with zero attack signatures after double URL-decoding.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <span class="strip-k mono">02</span>
+          <div>
+            <strong>Atomic state snapshots</strong>
+            <p>Every module owns its own <code class="mono">reporter.py</code> writing via temp-file + <code class="mono">fsync</code> + <code class="mono">os.replace</code>.</p>
+          </div>
+        </div>
+        <div class="strip-item">
+          <span class="strip-k mono">03</span>
+          <div>
+            <strong>Bring your own AI key</strong>
+            <p>Works with Azure OpenAI, OpenAI, Claude, Gemini, local Ollama, or any OpenAI-compatible API.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Pipeline -->
+    <section class="section container" id="pipeline">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">ARCHITECTURE</span>
+        <h2>Five clean stages. Zero hidden magic.</h2>
+        <p>Every stage is an isolated Python package that reads and writes plain, auditable files under <code class="mono">data/</code>. Click any stage to inspect its exact schedule and artifacts.</p>
+      </div>
+
+      <div class="pipeline-wrap reveal">
+        <div class="pipeline-steps" role="tablist">
+          <button class="pipe-node active" data-stage="0">
+            <span class="pipe-idx mono">01</span>
+            <span class="pipe-title">Collect &amp; Tail</span>
+            <span class="pipe-sub">2s + 5m&ndash;30m</span>
+          </button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button class="pipe-node" data-stage="1">
+            <span class="pipe-idx mono">02</span>
+            <span class="pipe-title">Filter &ge;90%</span>
+            <span class="pipe-sub">$0 pure Python</span>
+          </button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button class="pipe-node" data-stage="2">
+            <span class="pipe-idx mono">03</span>
+            <span class="pipe-title">Local CVE Match</span>
+            <span class="pipe-sub">SQLite &middot; Every 2h</span>
+          </button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button class="pipe-node" data-stage="3">
+            <span class="pipe-idx mono">04</span>
+            <span class="pipe-title">Semantic Diff</span>
+            <span class="pipe-sub">Delta-only outbox</span>
+          </button>
+          <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+          <button class="pipe-node" data-stage="4">
+            <span class="pipe-idx mono">05</span>
+            <span class="pipe-title">AI &amp; SMTP Alerts</span>
+            <span class="pipe-sub">Grounded &middot; BYOK</span>
+          </button>
+        </div>
+
+        <div class="pipeline-detail" id="pipelineDetail"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Bento Grid of All Real Modules -->
+    <section class="section container" id="modules">
+      <div class="section-head-row reveal">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="section-kicker mono">MODULAR BY DESIGN</span>
+          <h2>Complete host visibility, one job per folder.</h2>
+          <p>No monoliths. Every domain ships with Linux &amp; Windows collectors and its own dedicated <code class="mono">reporter.py</code>.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter modules">
+          <button type="button" class="filter-pill active" data-filter="all">All Modules</button>
+          <button type="button" class="filter-pill" data-filter="realtime">Real-Time</button>
+          <button type="button" class="filter-pill" data-filter="snapshots">Host State</button>
+          <button type="button" class="filter-pill" data-filter="intel">CVE &amp; AI</button>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="bentoGrid">
+        <article class="bento-card bento-wide reveal" data-cat="realtime">
+          <div class="card-top">
+            <span class="card-tag mono">log_watchers/</span>
+            <span class="cadence mono">Every 2s &middot; O(1) tail</span>
+          </div>
+          <h3>Real-time log watching with fail-safe filtering</h3>
+          <p>Seeks straight to the end of multi-million-line logs (Nginx, SSH <code class="mono">auth.log</code>, <code class="mono">syslog</code>, IIS), survives log rotation, double URL-decodes evasion attempts (<code class="mono">%252e%252e%252f</code>), and drops only proven benign noise before persisting to a capped 100 MB rolling FIFO <code class="mono">data/logs.jsonl</code> + optional webhook.</p>
+          <div class="card-pills mono">
+            <span>SQLi</span><span>LFI / Traversal</span><span>RCE</span><span>XSS / SSTI</span><span>SSRF</span><span>Scanner UAs</span>
+          </div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="intel">
+          <div class="card-top">
+            <span class="card-tag mono">intel/</span>
+            <span class="cadence mono">Daily 03:00</span>
+          </div>
+          <h3>Local SQLite CVE database</h3>
+          <p>Syncs <strong>CISA KEV</strong>, <strong>FIRST EPSS (&ge;0.70)</strong>, and <strong>NIST NVD</strong> with zero API keys. Tiered retention keeps standard CVEs for 6 months and critical / KEV threats for 2 years.</p>
+          <div class="card-output mono">&rarr; data/hostguard.db</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="intel">
+          <div class="card-top">
+            <span class="card-tag mono">match_cve_with_*</span>
+            <span class="cadence mono">Every 2 hours</span>
+          </div>
+          <h3>Deterministic CVE matching</h3>
+          <p>Correlates running apps and installed services against <code class="mono">hostguard.db</code> using NVD CPE version bounds, canonical aliases (<code class="mono">sshd &harr; openssh</code>), and cross-vendor conflict guards.</p>
+          <div class="card-output mono">&rarr; cve_software_match.json &amp; cve_service_match.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="snapshots">
+          <div class="card-top">
+            <span class="card-tag mono">open_ports/</span>
+            <span class="cadence mono">Every 30 min</span>
+          </div>
+          <h3>Listening ports + open times</h3>
+          <p>Captures every active TCP/UDP socket with owning PID, process, and exact creation timestamp (Windows kernel <code class="mono">CreationTime</code>; Linux <code class="mono">ss</code> + <code class="mono">/proc/&lt;pid&gt;/fd</code>). Closed ports vanish automatically.</p>
+          <div class="card-output mono">&rarr; data/open_ports.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="snapshots">
+          <div class="card-top">
+            <span class="card-tag mono">software/ &amp; services/</span>
+            <span class="cadence mono">Every 30 min</span>
+          </div>
+          <h3>Live software &amp; service inventory</h3>
+          <p>Extracts exact versions and publishers from Windows PE <code class="mono">VersionInfo</code> / <code class="mono">Win32_Service</code> and Linux <code class="mono">/proc</code> + <code class="mono">systemctl</code> + <code class="mono">dpkg</code>/<code class="mono">rpm</code>/<code class="mono">apk</code>.</p>
+          <div class="card-output mono">&rarr; running_software.json &amp; services.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="realtime">
+          <div class="card-top">
+            <span class="card-tag mono">suspicious_processes/</span>
+            <span class="cadence mono">Every 5 min</span>
+          </div>
+          <h3>Suspicious command-line &amp; parent watch</h3>
+          <p>Inspects full process command lines and parent chains via its own <code class="mono">filters/</code> engine&mdash;catching reverse shells, encoded PowerShell, miners, <code class="mono">/tmp</code> binaries, and web servers spawning shells.</p>
+          <div class="card-output mono">&rarr; data/suspicious_processes.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="realtime">
+          <div class="card-top">
+            <span class="card-tag mono">system_resources/</span>
+            <span class="cadence mono">Every 5 min</span>
+          </div>
+          <h3>CPU, RAM, disk &amp; DoS anomalies</h3>
+          <p>Monitors host utilization, top 5 CPU/RAM consumers, and local disk space&mdash;flagging <code class="mono">high_cpu</code>, <code class="mono">high_memory</code>, and <code class="mono">high_disk</code> before cryptominers or log floods take down the box.</p>
+          <div class="card-output mono">&rarr; data/system_resources.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="snapshots">
+          <div class="card-top">
+            <span class="card-tag mono">scheduled_tasks/ &amp; user_sessions/</span>
+            <span class="cadence mono">10m&ndash;30m</span>
+          </div>
+          <h3>Persistence &amp; privileged access</h3>
+          <p>Snapshots Linux <code class="mono">cron</code> &amp; <code class="mono">systemd</code> timers, Windows Task Scheduler &amp; <code class="mono">Run</code>/<code class="mono">RunOnce</code> Registry keys, active logins, and <code class="mono">sudo</code>/<code class="mono">Administrators</code> (via universal SID <code class="mono">S-1-5-32-544</code>).</p>
+          <div class="card-output mono">&rarr; scheduled_tasks.json &amp; user_sessions.json</div>
+        </article>
+
+        <article class="bento-card reveal" data-cat="intel">
+          <div class="card-top">
+            <span class="card-tag mono">connector_to_ai/ &amp; ai/</span>
+            <span class="cadence mono">Every 60s</span>
+          </div>
+          <h3>Grounded BYOK AI + SMTP alerts</h3>
+          <p>Sends only unseen deltas via stateless prompts to Azure OpenAI, OpenAI, Claude, Gemini, or Ollama, strips unverified CVEs, writes <code class="mono">ai_security_report.json</code>, and sends SSL/STARTTLS email alerts.</p>
+          <div class="card-output mono">&rarr; data/ai_security_report.json + SMTP</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Semantic Diff & BYOK AI Spotlight -->
+    <section class="section container" id="diff-engine">
+      <div class="split-feature reveal">
+        <div class="split-text">
+          <span class="section-kicker mono">SMART DELTA ARCHITECTURE</span>
+          <h2>Stop paying an LLM to re-read yesterday&rsquo;s server state.</h2>
+          <p>
+            Most AI security tools dump the same giant JSON blob into a prompt every few minutes, burning tokens and repeating stale alerts. HostGuard splits collection from change detection:
+          </p>
+          <ul class="check-list">
+            <li><strong>SHA-256 instant skip:</strong> Unchanged snapshots exit in milliseconds with zero CPU or API cost.</li>
+            <li><strong>Noise-immune diffing:</strong> Ignores <code class="mono">generated_at</code> and harmless CPU/RAM jitter&mdash;only real deltas enter <code class="mono">gathering_information_new.json</code>.</li>
+            <li><strong>Crash-safe outbox:</strong> Pending deltas only move to <code class="mono">gathering_information_sent.json</code> after delivery succeeds.</li>
+            <li><strong>Anti-hallucination guard:</strong> Any CVE ID cited by the LLM that was not present in the sent telemetry is stripped automatically.</li>
+          </ul>
+        </div>
+
+        <div class="split-visual">
+          <div class="diff-card">
+            <div class="diff-card-head mono">
+              <span>gathering_information_watcher</span>
+              <span class="badge-ok">Race-Free State Machine</span>
+            </div>
+            <div class="diff-flow mono">
+              <div class="diff-box">
+                <span class="diff-step">INPUT</span>
+                <strong>data/gathering_information.json</strong>
+                <small>Fresh consolidated host snapshot (1h)</small>
+              </div>
+              <div class="diff-connector">&darr; SHA-256 + field-aware compare vs sent</div>
+              <div class="diff-row-two">
+                <div class="diff-box diff-box-new">
+                  <span class="diff-step">OUTBOX (PENDING)</span>
+                  <strong>_new.json</strong>
+                  <small>Only genuine new logs, CVEs, ports, anomalies</small>
+                </div>
+                <div class="diff-box diff-box-sent">
+                  <span class="diff-step">BASELINE (SENT)</span>
+                  <strong>_sent.json</strong>
+                  <small>Last sent state + 2,000-hash FIFO log cap</small>
+                </div>
+              </div>
+              <div class="diff-connector">&darr; Stateless prompt &rarr; connector_to_ai (.env)</div>
+              <div class="diff-providers">
+                <span>Azure OpenAI</span>
+                <span>OpenAI</span>
+                <span>Claude</span>
+                <span>Gemini</span>
+                <span>Ollama</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table: HostGuard vs Heavy SIEM -->
+    <section class="section container" id="compare">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">WHY HOSTGUARD</span>
+        <h2>Built for real servers, not enterprise compliance checklists.</h2>
+        <p>Compare running HostGuard directly on a VPS or Windows server against standing up a traditional SIEM stack.</p>
+      </div>
+
+      <div class="compare-wrap reveal">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th class="col-hg">HostGuard</th>
+              <th>Traditional SIEM (ELK / Wazuh / Splunk)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Runtime dependencies</td>
+              <td class="col-hg"><strong class="text-ok">Python 3.11+ stdlib only</strong></td>
+              <td>JVM, Elasticsearch, Logstash, Filebeat, Kibana</td>
+            </tr>
+            <tr>
+              <td>Idle memory footprint</td>
+              <td class="col-hg mono">~25&ndash;40 MB</td>
+              <td class="mono">4&ndash;16 GB RAM</td>
+            </tr>
+            <tr>
+              <td>Time to first alert</td>
+              <td class="col-hg">Under 60 seconds</td>
+              <td>Hours to days of index &amp; parser tuning</td>
+            </tr>
+            <tr>
+              <td>CVE threat intelligence</td>
+              <td class="col-hg">Built-in SQLite (CISA KEV + EPSS + NVD, $0)</td>
+              <td>Paid feeds or external vulnerability scanner</td>
+            </tr>
+            <tr>
+              <td>AI token efficiency</td>
+              <td class="col-hg">Fail-safe &ge;90% filter + semantic delta outbox</td>
+              <td>Raw log shipping or per-GB ingestion fees</td>
+            </tr>
+            <tr>
+              <td>Disk safety</td>
+              <td class="col-hg">Strict 100 MB rolling FIFO cap + atomic JSON</td>
+              <td>Manual ILM retention policies required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick Start (Linux / Windows Switcher) -->
+    <section class="section container" id="quickstart">
+      <div class="section-head reveal">
+        <span class="section-kicker mono">QUICK START</span>
+        <h2>Up and running in under a minute.</h2>
+        <p>Python 3.11+ standard library only. No Docker required, no Elasticsearch cluster, no vendor lock-in.</p>
+      </div>
+
+      <div class="install-box reveal">
+        <div class="install-header">
+          <div class="os-switcher" role="tablist">
+            <button type="button" class="os-tab active" data-os="linux">Linux VM (Ubuntu / Debian)</button>
+            <button type="button" class="os-tab" data-os="windows">Windows Server / Desktop</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyInstallBtn">Copy commands</button>
+        </div>
+
+        <pre class="install-code mono" id="installCode"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-name">HostGuard</span>
+        <span class="footer-note">Open-source cross-platform security agent &middot; Built by Aziz Jarrar &middot; MIT License</span>
+      </div>
+      <div class="footer-links mono">
+        <a href="#pipeline">Architecture</a>
+        <a href="#modules">Modules</a>
+        <a href="#diff-engine">Diff Engine</a>
+        <a href="#compare">Compare</a>
+        <a href="#quickstart">Install</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

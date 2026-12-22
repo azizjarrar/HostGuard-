@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Health — HostGuard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="../shared/theme.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="./" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.8C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 12.2L11.2 14.4L15.6 9.8" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">HostGuard</span>
+          <span class="brand-tag">AGENT</span>
+        </a>
+      </div>
+
+      <nav class="side-nav" aria-label="HostGuard sections">
+        <div class="nav-group">
+          <span class="nav-group-label mono">Overview</span>
+          <a href="../dashboard/" class="nav-link active" data-slug="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="nav-label">System Health</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label mono">Security &amp; AI</span>
+          <a href="../ai_security_report_result_page/" class="nav-link" data-slug="ai_security_report_result_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+            <span class="nav-label">AI Security Report</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../ai_chat_page/" class="nav-link" data-slug="ai_chat_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="nav-label">AI Chat</span>
+          </a>
+          <a href="../ai_telemetry_page/" class="nav-link" data-slug="ai_telemetry_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            <span class="nav-label">AI Telemetry</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../rag_lab_page/" class="nav-link" data-slug="rag_lab_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
+            <span class="nav-label">RAG Agent Lab</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../suspicious_processes_page/" class="nav-link" data-slug="suspicious_processes_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span class="nav-label">Suspicious Processes</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../gathering_information_page/" class="nav-link" data-slug="gathering_information_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span class="nav-label">Gathering Info</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label mono">CVE Intelligence</span>
+          <a href="../cve_software_match_page/" class="nav-link" data-slug="cve_software_match_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span class="nav-label">CVE &harr; Software</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../cve_service_match_page/" class="nav-link" data-slug="cve_service_match_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+            <span class="nav-label">CVE &harr; Services</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label mono">Host Inventory</span>
+          <a href="../open_ports_page/" class="nav-link" data-slug="open_ports_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span class="nav-label">Open Ports</span>
+          </a>
+          <a href="../firewall_page/" class="nav-link" data-slug="firewall_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="nav-label">Firewall</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../network_map_page/" class="nav-link" data-slug="network_map_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><line x1="10.7" y1="7.2" x2="6.3" y2="16.8"/><line x1="13.3" y1="7.2" x2="17.7" y2="16.8"/><line x1="7.5" y1="19" x2="16.5" y2="19"/></svg>
+            <span class="nav-label">Network Map</span>
+          </a>
+          <a href="../running_software_page/" class="nav-link" data-slug="running_software_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+            <span class="nav-label">Running Software</span>
+          </a>
+          <a href="../system_resources_page/" class="nav-link" data-slug="system_resources_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+            <span class="nav-label">System Resources</span>
+            <span class="nav-badge" hidden></span>
+          </a>
+          <a href="../scheduled_tasks_page/" class="nav-link" data-slug="scheduled_tasks_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span class="nav-label">Scheduled Tasks</span>
+          </a>
+          <a href="../user_sessions_page/" class="nav-link" data-slug="user_sessions_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="nav-label">User Sessions</span>
+          </a>
+          <a href="../settings_page/" class="nav-link" data-slug="settings_page">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label">Settings &amp; Webhooks</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar mono" id="userAvatar">A</div>
+          <div class="user-meta">
+            <strong id="sidebarUsername">admin</strong>
+            <span id="sidebarEmail" class="mono">—</span>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <a href="../sign_in_page/?edit=1" class="btn btn-ghost btn-xs">Account</a>
+          <a href="../index.html" class="btn btn-ghost btn-xs">Site</a>
+          <button type="button" class="btn btn-ghost btn-xs" id="logoutBtn">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Operations Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+          <div>
+            <div class="title-row">
+              <h1>System Health</h1>
+              <span class="live-indicator mono" id="liveBadge">
+                <span class="live-dot"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="topbar-sub mono" id="hostMeta">Loading host telemetry...</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="last-sync mono" id="lastRefreshed">—</span>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Light</button>
+          <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">Refresh</button>
+        </div>
+      </header>
+
+      <!-- Default Credential Warning Banner -->
+      <div class="default-banner" id="defaultBanner" hidden>
+        <div>
+          <strong>Default admin credentials are active.</strong>
+          <span>Update your email, username, and password to lock down this console.</span>
+        </div>
+        <a href="../sign_in_page/?edit=1" class="btn btn-primary btn-sm">Update credentials</a>
+      </div>
+
+      <!-- Unified Segmented Metrics Strip -->
+      <section class="metric-strip" aria-label="Key system metrics">
+        <div class="metric-cell">
+          <span class="metric-label mono">OVERALL POSTURE</span>
+          <div class="metric-val" id="kpiRisk">—</div>
+          <span class="metric-sub" id="kpiRiskSub">Latest AI assessment</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label mono">RUNNERS HEALTHY</span>
+          <div class="metric-val" id="kpiHealthy">—</div>
+          <div class="health-bar" id="healthBar" aria-hidden="true"></div>
+          <span class="metric-sub" id="kpiHealthySub">Across active collectors</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label mono">ACTIVE ISSUES</span>
+          <div class="metric-val" id="kpiAttention">—</div>
+          <span class="metric-sub" id="kpiAttentionSub">Alerts, warnings, or stale</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label mono">CVE INTELLIGENCE</span>
+          <div class="metric-val" id="kpiCves">—</div>
+          <span class="metric-sub" id="kpiCvesSub">KEV · EPSS · NVD SQLite</span>
+        </div>
+      </section>
+
+      <!-- Operational Spotlight: Action Queue + Live Host Snapshot -->
+      <section class="ops-split">
+        <div class="ops-panel">
+          <div class="ops-panel-head">
+            <h2>Action Queue &amp; Highlights</h2>
+            <span class="mono muted-sm" id="queueCount">—</span>
+          </div>
+          <div class="issue-list" id="notesContainer">
+            <div class="issue-row level-info">
+              <div class="issue-body">
+                <strong>Reading snapshots from <code>data/</code>...</strong>
+                <p>Compiling alerts, resource thresholds, and AI triage status.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-panel">
+          <div class="ops-panel-head">
+            <h2>Live Host Snapshot</h2>
+            <span class="mono muted-sm" id="uptimeLabel">Auto-refresh 30s</span>
+          </div>
+          <div class="snapshot-body" id="hostSnapshot">
+            <p class="muted-sm">Loading CPU, memory, disk, and port exposure metrics...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- High-Signal Operations Table (13 Runners) -->
+      <section class="ops-panel table-panel">
+        <div class="ops-panel-head ops-table-head">
+          <div class="title-with-sub">
+            <h2>Monitored Runners &amp; Modules</h2>
+            <span class="mono muted-sm" id="tableCount">13 runners</span>
+          </div>
+          <div class="table-controls">
+            <input type="search" class="ops-search" id="moduleSearch" placeholder="Filter modules..." aria-label="Filter modules" />
+            <div class="filter-pills" role="tablist" aria-label="Filter modules">
+              <button type="button" class="pill active" data-filter="all">All</button>
+              <button type="button" class="pill" data-filter="issues">Attention</button>
+              <button type="button" class="pill" data-filter="security">Security</button>
+              <button type="button" class="pill" data-filter="cve">CVE</button>
+              <button type="button" class="pill" data-filter="inventory">Inventory</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ops-table-wrap">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Module</th>
+                <th>Live Summary</th>
+                <th>Cadence</th>
+                <th>Updated</th>
+                <th class="col-action">View</th>
+              </tr>
+            </thead>
+            <tbody id="modulesBody">
+              <!-- Populated dynamically from /api/dashboard/overview -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

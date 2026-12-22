@@ -1,0 +1,9 @@
+# HostGuard crawl rules (replace domain below with your real production domain)
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /sign_in_page/
+Disallow: /dashboard/
+Disallow: /*_page/
+
+Sitemap: https://www.gethostguard.com/sitemap.xml

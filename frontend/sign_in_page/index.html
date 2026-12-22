@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — HostGuard</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sign_in.css" />
+  <script src="../shared/theme.js"></script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <a href="../index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.8C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9 12.2L11.2 14.4L15.6 9.8" stroke="var(--emerald)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">HostGuard</span>
+      <span class="brand-tag">LOCAL AUTH</span>
+    </a>
+    <div class="top-bar-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Light</button>
+      <a href="../index.html" class="back-link">&larr; Back to landing page</a>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <!-- View 1: Sign In -->
+    <section class="auth-card" id="viewSignIn">
+      <div class="card-head">
+        <span class="kicker mono">ACCESS CONTROL</span>
+        <h1>Sign in to HostGuard</h1>
+        <p class="subtitle">Authenticate against your local SQLite account store in <code>data/hostguard.db</code>.</p>
+      </div>
+
+      <div class="alert alert-error" id="loginError" role="alert" hidden></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginIdentifier">Email or username</label>
+          <input
+            type="text"
+            id="loginIdentifier"
+            name="identifier"
+            autocomplete="username"
+            placeholder="you@domain.com or admin"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            />
+            <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+          Sign in
+        </button>
+      </form>
+
+      <div class="setup-note mono">
+        <span class="note-dot"></span>
+        <div class="setup-grid">
+          <strong>First sign-in</strong>
+          <div class="setup-values">
+            <span>user <code>admin</code></span>
+            <span>password in <code>data/initial_admin_password.txt</code> on the server</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Suggest Updating Default Credentials -->
+    <section class="auth-card" id="viewChangeCreds" hidden>
+      <div class="card-head">
+        <span class="kicker kicker-warn mono" id="credsKicker">SECURITY SETUP</span>
+        <h1 id="credsTitle">Update default account details</h1>
+        <p class="subtitle" id="credsSubtitle">
+          You signed in with the initial password. Set your own password to continue.
+        </p>
+      </div>
+
+      <div class="alert alert-error" id="credsError" role="alert" hidden></div>
+      <div class="alert alert-success" id="credsSuccess" role="status" hidden></div>
+
+      <form id="credsForm" novalidate>
+        <div class="field">
+          <label for="newEmail">Email address</label>
+          <input type="email" id="newEmail" name="email" autocomplete="email" placeholder="you@domain.com" required />
+        </div>
+
+        <div class="field">
+          <label for="newUsername">Username</label>
+          <input type="text" id="newUsername" name="username" autocomplete="username" placeholder="yourname" required />
+        </div>
+
+        <div class="field">
+          <label for="currentPassword">Current password <span class="label-req">(required to verify)</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="currentPassword" name="current_password" autocomplete="current-password" placeholder="Current password" required />
+            <button type="button" class="pw-toggle" data-target="currentPassword" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="newPassword">New password <span class="label-opt">(optional)</span></label>
+            <div class="pw-wrap">
+              <input type="password" id="newPassword" name="new_password" autocomplete="new-password" placeholder="Min. 12 chars" />
+              <button type="button" class="pw-toggle" data-target="newPassword" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password" placeholder="Repeat new password" />
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="submit" class="btn btn-primary" id="saveCredsBtn">Save changes</button>
+          <button type="button" class="btn btn-ghost" id="skipCredsBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- View 3: Signed In Dashboard Card -->
+    <section class="auth-card" id="viewSignedIn" hidden>
+      <div class="card-head">
+        <span class="kicker mono">AUTHENTICATED</span>
+        <h1>Welcome back, <span id="signedUsername">admin</span></h1>
+        <p class="subtitle">Your local HostGuard session is active.</p>
+      </div>
+
+      <div class="account-summary mono">
+        <div class="kv-row">
+          <span>Username</span>
+          <strong id="summaryUsername">—</strong>
+        </div>
+        <div class="kv-row">
+          <span>Email</span>
+          <strong id="summaryEmail">—</strong>
+        </div>
+        <div class="kv-row">
+          <span>Account status</span>
+          <strong class="status-ok" id="summaryStatus">Personalized</strong>
+        </div>
+      </div>
+
+      <div class="alert alert-success" id="signedBanner" role="status" hidden></div>
+
+      <div class="action-stack">
+        <a href="../dashboard/" class="btn btn-primary btn-full">Open Dashboard</a>
+        <button type="button" class="btn btn-outline btn-full" id="editAccountBtn">Update email, username, or password</button>
+        <button type="button" class="btn btn-ghost btn-full" id="logoutBtn">Sign out</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="sign_in.js"></script>
+</body>
+</html>

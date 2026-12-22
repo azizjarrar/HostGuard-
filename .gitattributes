@@ -1,0 +1,4 @@
+# Keep shell scripts using LF so Windows checkouts never break bash on Linux VMs
+*.sh text eol=lf
+*.yml text eol=lf
+*.cjs text eol=lf
